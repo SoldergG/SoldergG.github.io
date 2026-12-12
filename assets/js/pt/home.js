@@ -22,6 +22,7 @@ window.PAGE_PT = {
     'pod.p': 'Os convidados entram por um link e falam diretamente entre si. Cada micro e câmara grava no próprio aparelho, sincronizado, por isso uma má ligação nunca estraga o take.',
     'pod.link': 'Visitar o Podcast Helper',
     'more.h': 'Mais trabalho', 'more.all': 'Todos os repositórios no GitHub',
+    'm.portal': 'Os filhos registam despesas, quem paga resolve num toque. Uma app instalável para famílias.',
     'm.eunice': 'Site de portefólio da artista Eunice Salvador: pintura, desenho e escultura.',
     'm.kebab':'Encontra o melhor kebab perto de ti. Disponível na App Store.',
     'm.memo': 'Memórias partilhadas, lista de desejos e um mapa ao vivo para grupos de amigos.',

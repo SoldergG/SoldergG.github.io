@@ -1,6 +1,7 @@
 /* Case studies: each page has its own pinned scroll story.
    lunar: the phone zooms out of the window, then a horizontal run of screens
    solarcalc: the screenshot opens to the full window, then a sun crosses the sky
+   portal-pagamentos: the screenshot opens to the full window
    teeup: nine holes play out on the scroll
    podcast-helper: three recorded tracks fall into sync */
 (() => {
@@ -86,6 +87,14 @@
         if (i !== active){ steps.forEach((s, k) => s.classList.toggle('on', k === i)); active = i; }
       });
       const p0 = arc.getPointAtLength(0); sun.setAttribute('transform', `translate(${p0.x} ${p0.y})`);
+    }
+
+    /* ── Portal de Pagamentos: the screenshot opens to the full window ── */
+    if (page === 'portal-pagamentos'){
+      const img = $('.bleed-img');
+      gsap.fromTo(img, { clipPath: 'inset(14% 18% 14% 18% round 18px)', scale: 1.04 },
+        { clipPath: 'inset(0% 0% 0% 0% round 0px)', scale: 1, ease: 'power2.inOut',
+          scrollTrigger: { trigger: '.bleed', start: 'top top+=64', end: 'bottom bottom', scrub: true } });
     }
 
     /* ── TeeUp ── */
