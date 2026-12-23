@@ -23,7 +23,7 @@
 
   /* ── language ── */
   const COMMON_PT = {
-    'skip': 'Saltar para o conteúdo',
+    'skip': 'Saltar para o conteúdo', 'copy': 'Copiar', 'copy.done': 'Copiado',
     'nav.work': 'Trabalho', 'nav.about': 'Sobre', 'nav.contact': 'Contacto', 'nav.home': 'Início',
     'menu.open': 'Abrir menu', 'menu.close': 'Fechar menu',
     'foot.privacy': 'privacidade', 'foot.place': 'lisboa · portugal',
@@ -43,6 +43,7 @@
   };
   const PT = Object.assign({}, COMMON_PT, window.PAGE_PT || {});
   const EN = {
+    'copy.done': 'Copied',
     'menu.close': 'Close menu',
     'cp.title': 'Let’s talk about your project.',
     'cp.sub': 'I reply in English, Portuguese or Spanish, usually the same day.',
@@ -197,6 +198,18 @@
     navigator.clipboard?.writeText(lastMail).then(() => { b.textContent = t('cp.copied'); setTimeout(() => (b.textContent = t('cp.copy')), 1800); }).catch(() => {});
   });
   $('#cpAgain', panel).addEventListener('click', () => { form.reset(); form.hidden = false; $('#cpDone', panel).hidden = true; $('#cp-name', panel).focus(); });
+
+  /* install lines: copy, or select the text when the clipboard is refused */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    const pick = () => getSelection().selectAllChildren(b.previousElementSibling);
+    if (!navigator.clipboard) return pick();
+    navigator.clipboard.writeText(b.dataset.copy).then(() => {
+      b.textContent = t('copy.done');
+      clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = t('copy'); }, 1800);
+    }).catch(pick);
+  });
 
   /* language buttons and first paint */
   collectEN();

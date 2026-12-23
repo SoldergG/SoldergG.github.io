@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://soldergg.github.io/sitemap.xml

@@ -646,3 +646,33 @@ html.cp-open{overflow:hidden}
 .cs-meta > div{min-width:0}
 .cs-meta .link{display:inline;overflow-wrap:anywhere}
 .cs-meta .link .ic{display:inline-block;vertical-align:-1px;margin-left:4px}
+
+/* showcase crossfade: the next slide fades in over a solid one, so two never mix */
+.show-slide{z-index:0;transition:opacity 0s linear .9s,visibility 0s linear .9s}
+.show-slide.on{z-index:1;transition:opacity .9s var(--ease-out),visibility 0s}
+
+/* rows without a public page (private repositories) */
+.rows a:not([href]):hover > *,.wlist a:not([href]):hover > *{transform:none}
+.rows a:not([href]):hover b,.wlist a:not([href]):hover b{color:inherit}
+
+/* ── open source: install lines to take away ── */
+.open{padding-bottom:clamp(96px,10vw,140px);scroll-margin-top:var(--nav)}
+.open-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;margin-bottom:40px}
+.open-head h2{font-size:clamp(2rem,1.3rem + 2.4vw,3.2rem);line-height:1.04;letter-spacing:-.03em;max-width:14ch}
+.open-head p{color:var(--ink-2);max-width:42ch}
+.os{border-top:1px solid var(--line)}
+.os li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px 32px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.os h3{font-size:20px;letter-spacing:-.015em}
+.os h3 a{display:inline-flex;align-items:center;gap:8px;transition:color .25s ease}
+.os h3 a:hover{color:var(--cobalt)}
+.os h3 .ic{color:var(--cobalt)}
+.os h3 a:hover .ic{transform:translate(2px,-2px)}
+.os p{margin-top:6px;color:var(--ink-2);font-size:15px;max-width:46ch}
+.os-c{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 6px 6px 18px;border-radius:12px;background:var(--deep);color:var(--on-deep)}
+.os-c code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font-family:var(--mono);font-size:13px;scrollbar-width:none}
+.os-c code::-webkit-scrollbar{display:none}
+.os-c code:focus-visible{outline-color:var(--on-deep)}
+.os-c button{flex:none;min-width:84px;min-height:44px;border:0;border-radius:8px;background:var(--on-deep);color:#14213D;font:500 14px var(--sans);cursor:pointer;transition:background-color .2s ease,transform .2s var(--ease-out)}
+.os-c button:hover{background:var(--sand)}
+.os-c button:active{transform:scale(.97)}
+@media (max-width:799px){.os li{grid-template-columns:minmax(0,1fr)}}

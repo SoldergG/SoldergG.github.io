@@ -51,3 +51,11 @@ Object.assign(window.PAGE_PT, {
   'show.lunar': 'assistente escolar · ios, web', 'show.solar': 'poupança solar · web', 'show.teeup': 'companheiro de golfe · ios', 'show.pod': 'estúdio remoto · web, android'
 });
 Object.assign(window.PAGE_PT, { 'show.me.h': 'Olá, sou o Lucas. Desenho e construo apps, do primeiro esboço à App Store.' });
+Object.assign(window.PAGE_PT, {
+  "os.h": "Leva alguma coisa contigo.",
+  "os.p": "Coisas que fiz para mim e deixei abertas. Copia uma linha, usa hoje e deixa uma estrela se te poupar tempo.",
+  "os.a": "Uma skill para o Claude que sabe as medidas exatas da Apple para capturas, vídeos e ícones, com scripts que verificam os teus ficheiros.",
+  "os.b": "Avisos, esqueletos de carregamento, estrelas, etiquetas e cartões de vidro para SwiftUI, num só pacote.",
+  "os.c": "O estúdio de podcast remoto completo, com licença MIT. Corre o teu.",
+  "os.d": "Transforma uma parede num ecrã: projetor, webcam e uma pinça no ar. Para macOS."
+});

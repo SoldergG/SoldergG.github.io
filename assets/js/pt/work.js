@@ -16,10 +16,22 @@ window.PAGE_PT = {
  "w11": "Análise de despesas com sincronização em tempo real.",
  "w12": "Site de portefólio da artista Eunice Salvador.",
  "w13": "Os filhos registam despesas, quem paga resolve num toque.",
- "wk.k": "14 projetos · 2024 a 2026",
+ "wk.k": "23 projetos · 2024 a 2026",
  "wk.h": "Tudo o que <em>lancei.</em>",
  "wk.all": "Todos",
  "wk.tools": "Ferramentas",
  "wk.filter": "Filtrar projetos",
  "wk.list": "Projetos"
 };
+Object.assign(window.PAGE_PT, {
+  "wn0": "Skill do Claude para capturas, vídeos e ícones da App Store.",
+  "wn1": "Uma parede como ecrã, controlada com a mão e a voz.",
+  "wn2": "Componentes SwiftUI num só pacote Swift.",
+  "wn3": "Site de empresa com painel de administração.",
+  "wn4": "Site de uma empresa de desporto e vigilância aquática.",
+  "wn5": "Site de uma empresa de gestão educativa.",
+  "wn6": "Redesign com linguagem Apple e painel de administração.",
+  "wn7": "Mede terrenos a partir de imagens de satélite.",
+  "wn8": "Tarefas, hábitos, temporizador de foco e diário.",
+  "wk.open": "Código público"
+});
