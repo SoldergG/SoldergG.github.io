@@ -334,7 +334,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .feat-copy .links{margin-top:4px}
 .rows .row-id{display:flex;align-items:center;gap:14px;min-width:0}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.wi{display:inline-block;will-change:transform}
+.wi{display:inline-block}
 .sel{user-select:all;-webkit-user-select:all}
 
 /* page transitions between pages of this site (native, never blocks the click) */
@@ -439,7 +439,7 @@ html.cp-open{overflow:hidden}
 .zoom-copy{position:absolute;left:0;right:0;bottom:clamp(24px,5vh,56px);text-align:center;pointer-events:none}
 .zoom-copy p{font-size:clamp(1.5rem,1rem + 2vw,2.5rem);letter-spacing:-.025em;line-height:1.1;max-width:22ch;margin:0 auto}
 .zoom-copy em{font-style:normal;color:var(--cobalt)}
-.hscroll{height:340svh}
+.hscroll{height:300svh}
 .hscroll .pin-frame{flex-direction:column;align-items:stretch;justify-content:center;gap:40px}
 .h-head{display:flex;justify-content:space-between;align-items:end;gap:24px}
 .h-head h2{font-size:clamp(1.9rem,1.3rem + 2vw,2.75rem);letter-spacing:-.03em;line-height:1.05;max-width:18ch}
@@ -456,7 +456,7 @@ html.cp-open{overflow:hidden}
 .bleed{height:220svh}
 .bleed .pin-frame{justify-content:center}
 .bleed-img{width:100%;height:100%;object-fit:cover;object-position:top center;will-change:clip-path,transform}
-.sky{height:420svh;--warm:0}
+.sky{height:350svh;--warm:0}
 .sky .pin-frame{background:color-mix(in oklab,var(--bg),#F4C27A calc(var(--warm) * 28%))}
 .sky-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;width:100%}
 .sky-art{position:relative;aspect-ratio:1/0.72;max-width:100%}
@@ -477,7 +477,7 @@ html.cp-open{overflow:hidden}
 }
 
 /* TeeUp: nine holes played on the scroll */
-.round{height:520svh}
+.round{height:430svh}
 .round-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center;width:100%}
 .hole-art{position:relative;aspect-ratio:4/5;max-height:calc(100svh - var(--nav) - 80px);border-radius:20px;background:#DCE3D3;overflow:hidden}
 .hole-art svg{position:absolute;inset:0;width:100%;height:100%}
@@ -499,7 +499,7 @@ html.cp-open{overflow:hidden}
 @media (max-width:899px){.round-in{grid-template-columns:minmax(0,1fr);gap:20px}.hole-art{aspect-ratio:16/10;max-height:38svh}}
 
 /* Podcast Helper: three voices, recorded apart, brought into sync */
-.sync{height:400svh}
+.sync{height:340svh}
 .sync-in{display:flex;flex-direction:column;gap:40px;width:100%}
 .tracks{display:flex;flex-direction:column;gap:14px;position:relative;padding:24px;border-radius:18px;background:#16181D;color:#ECEDEF}
 .track{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center}
@@ -676,3 +676,59 @@ html.cp-open{overflow:hidden}
 .os-c button:hover{background:var(--sand)}
 .os-c button:active{transform:scale(.97)}
 @media (max-width:799px){.os li{grid-template-columns:minmax(0,1fr)}}
+
+/* Portal de Pagamentos: one expense, from asking to paid */
+.handoff{height:360svh}
+.ho-in{display:flex;flex-direction:column;gap:clamp(24px,4vh,44px)}
+.ho-in h2{font-size:clamp(1.9rem,1.3rem + 2vw,2.75rem);letter-spacing:-.03em;line-height:1.05;max-width:18ch}
+.ho-stage{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.ho-side{display:flex;flex-direction:column;gap:10px;height:clamp(230px,38svh,320px);padding:clamp(16px,2vw,28px);border-radius:18px;background:var(--surface)}
+.ho-side .mono{color:var(--ink-2)}
+.ho-n{font-size:clamp(1.75rem,1rem + 3.4vw,3.75rem);font-weight:500;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ho-ticket{--paid:0;position:absolute;left:clamp(8px,1.4vw,20px);bottom:clamp(8px,1.4vw,20px);width:calc(50% - clamp(12px,2vw,24px) / 2 - 2 * clamp(8px,1.4vw,20px));display:grid;grid-template-columns:minmax(0,1fr) auto 32px;align-items:center;gap:8px 16px;padding:clamp(12px,1.6vw,20px);border-radius:14px;background:var(--bg);box-shadow:0 0 0 1px var(--line);will-change:transform}
+.ho-ticket span{min-width:0}
+.ho-ticket b{display:block;font-weight:500;font-size:clamp(.875rem,.7rem + .5vw,1.125rem);line-height:1.25}
+.ho-ticket i{display:block;font-style:normal;font-size:12px;color:var(--ink-2)}
+.ho-ticket strong{font-weight:500;font-variant-numeric:tabular-nums}
+.ho-ticket svg{width:32px;height:32px}
+.ho-ticket circle{fill:var(--ok);opacity:calc(.16 + .84 * var(--paid))}
+.ho-ticket path{fill:none;stroke:var(--bg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:calc(24 * (1 - var(--paid)))}
+.ho-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.ho-step{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:2px solid var(--line);opacity:.45;transition:opacity .4s ease,border-color .4s ease}
+.ho-step.on{opacity:1;border-top-color:var(--ok)}
+.ho-step h3{font-size:18px;letter-spacing:-.01em}
+.ho-step p{color:var(--ink-2);font-size:15px}
+.no-motion .ho-step{opacity:1}
+@media (max-width:899px){
+  .js-motion .ho-steps{display:block;position:relative;min-height:150px}
+  .js-motion .ho-step{position:absolute;inset:0 0 auto 0;opacity:0}
+  .js-motion .ho-step.on{opacity:1}
+  .no-motion .ho-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ho-ticket{grid-template-columns:minmax(0,1fr) 28px}
+  .ho-ticket svg{width:28px;height:28px;grid-column:2;grid-row:1}
+  .ho-ticket strong{grid-column:1}
+}
+
+/* Apple HIG pass: 44px touch targets, and stronger ink when the system asks for contrast */
+@media (pointer:coarse){
+  .lang button{min-width:44px;min-height:44px}
+  .filters button,.cp-chips span,.btn{min-height:48px}
+  .show-pause{width:44px;height:44px}
+  .show-dots button{height:44px}
+  .link,.cs-back{min-height:44px}
+}
+@media (prefers-contrast:more){
+  :root{--ink-2:#39424F;--line:rgba(20,33,61,.45);--line-soft:rgba(20,33,61,.35)}
+  .ch,.sync-step,.ho-step{opacity:.75}
+}
+@media (prefers-contrast:more) and (prefers-color-scheme:dark){
+  :root{--ink-2:#D3DAE6;--line:rgba(233,236,242,.5);--line-soft:rgba(233,236,242,.4)}
+}
+
+/* steps that share one spot: the old text leaves first, so two never overlap */
+.sky-step{transition:opacity .12s linear,transform 0s linear .12s}
+.sky-step.on{transition:opacity .45s var(--ease-out) .12s,transform .6s var(--ease-out) .12s}
+@media (max-width:899px){
+  .js-motion .ho-step{transition:opacity .12s linear}
+  .js-motion .ho-step.on{transition:opacity .45s var(--ease-out) .12s}
+}

@@ -2,6 +2,7 @@
    lunar: the phone zooms out of the window, then a horizontal run of screens
    solarcalc: the screenshot opens to the full window, then a sun crosses the sky
    portal-pagamentos: the screenshot opens to the full window
+   portal-pagamentos: one expense crosses over, is paid, and the notice returns
    teeup: nine holes play out on the scroll
    podcast-helper: three recorded tracks fall into sync */
 (() => {
@@ -89,12 +90,27 @@
       const p0 = arc.getPointAtLength(0); sun.setAttribute('transform', `translate(${p0.x} ${p0.y})`);
     }
 
-    /* ── Portal de Pagamentos: the screenshot opens to the full window ── */
+    /* ── Portal de Pagamentos: one expense crosses from the child to the parent, is paid, and the notice comes back ── */
     if (page === 'portal-pagamentos'){
-      const img = $('.bleed-img');
-      gsap.fromTo(img, { clipPath: 'inset(14% 18% 14% 18% round 18px)', scale: 1.04 },
-        { clipPath: 'inset(0% 0% 0% 0% round 0px)', scale: 1, ease: 'power2.inOut',
-          scrollTrigger: { trigger: '.bleed', start: 'top top+=64', end: 'bottom bottom', scrub: true } });
+      const stage = $('.ho-stage'), ticket = $('.ho-ticket'), sides = $$('.ho-side'), steps = $$('.ho-step');
+      const nums = { child: $('[data-n="child"]'), parent: $('[data-n="parent"]') };
+      const ease = gsap.parseEase('power2.inOut');
+      const euro = v => v.toFixed(2).replace('.', ',') + ' €';
+      const ramp = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+      let dist = 0, active = 0;
+      const measure = () => { dist = sides[1].offsetLeft - sides[0].offsetLeft; };
+      measure(); ScrollTrigger.addEventListener('refresh', measure);
+      const draw = p => {
+        const go = ease(ramp(p, .22, .46)), paid = ramp(p, .54, .66), back = ease(ramp(p, .74, .92));
+        const x = dist * (go - back), lift = Math.sin(Math.PI * (back > 0 ? back : go)) * -26;
+        ticket.style.transform = `translate3d(${x}px, ${lift}px, 0) scale(${1 - .03 * Math.sin(Math.PI * paid)})`;
+        ticket.style.setProperty('--paid', paid.toFixed(3));
+        nums.parent.textContent = euro(6.5 * (go - paid));
+        nums.child.textContent = euro(6.5 * (1 - back));
+        const i = Math.min(3, Math.floor(p * 4));
+        if (i !== active){ steps.forEach((s, k) => s.classList.toggle('on', k === i)); active = i; }
+      };
+      scrub('.handoff', draw); draw(0);
     }
 
     /* ── TeeUp ── */

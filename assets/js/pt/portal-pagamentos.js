@@ -28,3 +28,18 @@ window.PAGE_PT = {
  "pd5.h": "Feita para parecer iOS",
  "pd5.p": "Listas agrupadas, títulos grandes, um botão de vidro, claro e escuro. É uma app web, mas abre pelo ecrã principal e mostra no ícone quantas despesas estão por pagar."
 };
+Object.assign(window.PAGE_PT, {
+ "ho.h": "Um almoço, do pedido ao pagamento.",
+ "ho.child": "filho · a receber",
+ "ho.parent": "quem paga · por pagar",
+ "ho.item": "Almoço na escola",
+ "ho.ex": "exemplo",
+ "ho0.h": "O filho regista",
+ "ho0.p": "O que foi e quanto custou. Um Atalho do iPhone consegue fazê-lo no momento do pagamento.",
+ "ho1.h": "Quem paga recebe um aviso",
+ "ho1.p": "Uma notificação com a despesa, e o número por pagar no ícone da app.",
+ "ho2.h": "Um toque resolve",
+ "ho2.p": "Pago por MB WAY e marcado como feito. O Desfazer fica à vista para o deslize de um dedo.",
+ "ho3.h": "O filho fica a saber",
+ "ho3.p": "O aviso volta assim que está pago. Ninguém teve de pedir duas vezes."
+});
